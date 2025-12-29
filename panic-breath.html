@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>נשימה להתקף חרדה – אדם ברוטמן</title>
+
+  <style>
+    :root{
+      --bg:#050814;
+      --text:#eef4ff;
+      --muted:#b7c7e6;
+      --panel:rgba(255,255,255,0.06);
+      --border:rgba(255,255,255,0.12);
+      --accent:rgba(124,199,255,0.22);
+    }
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(1100px 700px at 70% 20%, #173257 0%, #0b1220 45%, var(--bg) 100%);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+    }
+
+    .card{
+      width:min(520px, 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border:1px solid rgba(255,255,255,0.10);
+      border-radius:20px;
+      padding:18px 16px 16px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    /* --- HEADER FIXED --- */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      gap:12px;
+      margin-bottom:10px;
+    }
+
+    .logo{
+      width:70px;
+      height:70px;
+      border-radius:50%;
+      object-fit:contain;  /* מציג את כל הלוגו */
+      background:none;
+      border:none;
+      flex-shrink:0;
+    }
+
+    .header-text{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      flex:1;
+    }
+
+    h1{
+      font-size:20px;
+      margin:0;
+    }
+
+    .sub{
+      margin:2px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.4;
+    }
+
+    .brand{
+      font-size:12px;
+      color:rgba(238,244,255,0.95);
+      opacity:0.9;
+    }
+
+    .tag{
+      font-size:11px;
+      color:rgba(238,244,255,0.9);
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.12);
+      padding:5px 9px;
+      border-radius:999px;
+      align-self:flex-start;
+      margin-top:4px;
+    }
+
+    /* --- BREATHING BOX --- */
+    .stage{
+      margin-top:12px;
+      background:rgba(10,20,40,0.45);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      padding:16px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .phaseLabel{
+      font-size:14px;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+
+    .instruction{
+      font-size:20px;
+      font-weight:650;
+      margin:0 0 12px;
+    }
+
+    .visualWrap{
+      position:relative;
+      height:210px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .bubble{
+      width:170px;
+      height:170px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:70px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+      border:1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.25);
+    }
+
+    .count{
+      position:absolute;
+      bottom:10px;
+      font-size:46px;
+      font-weight:750;
+    }
+
+    .hint{
+      margin-top:6px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* --- CONTROLS --- */
+    .row{
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      flex-wrap:wrap;
+      justify-content:space-between;
+    }
+
+    .field{
+      flex:1 1 170px;
+      background: rgba(10,20,40,0.35);
+      border:1px solid rgba(255,255,255,0.10);
+      border-radius:14px;
+      padding:10px 12px;
+      font-size:12px;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+    }
+
+    .pill{
+      padding:8px 11px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.08);
+      cursor:pointer;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    button{
+      flex:1;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.06);
+      color:var(--text);
+      cursor:pointer;
+      font-size:15px;
+    }
+
+    button.primary{
+      background:rgba(124,199,255,0.22);
+      border-color:rgba(124,199,255,0.35);
+    }
+
+    .note{
+      margin-top:12px;
+      font-size:12px;
+      line-height:1.5;
+      color:rgba(183,199,230,0.95);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="app">
+
+    <!-- ******** HEADER READY ******** -->
+    <header>
+      <img src="logo-breath.png" class="logo" alt="Adam Brutmann" />
+
+      <div class="header-text">
+        <h1>נשימה להתקף חרדה</h1>
+
+        <p class="sub">
+          תרגיל קצר להפחתת הצפה פיזית ונפשית: שאיפה ארוכה מהאף, עצירה קצרה, “סקוויז” קטן, נשיפה ארוכה דרך הפה.
+        </p>
+
+        <div class="brand">Cold Exposure, Breathing & Mindset · Adam Brutmann</div>
+        <div class="tag" id="statusTag">מוכן</div>
+      </div>
+    </header>
+    <!-- ******************************** -->
+
+    <div class="stage">
+      <div class="phaseLabel" id="phaseLabel">שלב</div>
+      <p class="instruction" id="instruction">לחץ על "התחל" כשתחוש הצפה או לחץ.</p>
+
+      <div class="visualWrap">
+        <div class="bubble" id="icon">🌸</div>
+        <div class="count" id="count">—</div>
+      </div>
+
+      <p class="hint" id="hint">
+        מחזור אחד ~17 שניות. מומלץ לבצע 3–5 מחזורים.
+      </p>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <span>קצב הנשימה</span>
+        <span>שאיפה 5 שניות · עצירה קצרה · “סקוויז” · נשיפה 10 שניות</span>
+      </div>
+
+      <div class="field">
+        <span>מסך מלא</span>
+        <button class="pill" id="fsBtn">פתח</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="primary" id="startBtn">התחל</button>
+      <button id="pauseBtn" disabled>השהה</button>
+      <button id="resetBtn">איפוס</button>
+    </div>
+
+    <div class="note">
+      <strong>איך להשתמש:</strong><br>
+      1. שב/י בנינוחות, רצוי עם רגליים על הקרקע.<br>
+      2. לחץ/י “התחל” ופשוט עקוב/י אחרי ההנחיות על המסך.<br>
+      3. לאחר 3–5 מחזורים חזור/י לנשימה טבעית ושים/י לב לתחושת רגיעה.<br><br>
+      הנשיפה הארוכה מאותתת למערכת העצבים שהכול בשליטה ומסייעת להוריד מתח במהירות.<br>
+    </div>
+
+  </div>
+
+<script>
+(function(){
+  const app=document.getElementById("app");
+  const phaseLabel=document.getElementById("phaseLabel");
+  const instruction=document.getElementById("instruction");
+  const icon=document.getElementById("icon");
+  const countEl=document.getElementById("count");
+  const hint=document.getElementById("hint");
+
+  const startBtn=document.getElementById("startBtn");
+  const pauseBtn=document.getElementById("pauseBtn");
+  const resetBtn=document.getElementById("resetBtn");
+  const fsBtn=document.getElementById("fsBtn");
+
+  const phases=["inhale","pause","topup","exhale"];
+  const pattern={ inhale:5, pause:1, topup:1, exhale:10 };
+  let idx=0, remaining=pattern.inhale, timer=null, running=false, paused=false;
+
+  function updateUI(){
+    let p=phases[idx];
+
+    if(p==="inhale"){
+      phaseLabel.textContent="שאיפה ארוכה מהאף";
+      instruction.textContent="קח/י אוויר באיטיות עד שהבטן והחזה מתמלאים.";
+      icon.textContent="🌸";
+    }
+    if(p==="pause"){
+      phaseLabel.textContent="עצירה קצרה";
+      instruction.textContent="עצר/י לרגע, בלי מאמץ.";
+      icon.textContent="⏸️";
+    }
+    if(p==="topup"){
+      phaseLabel.textContent="סקוויז קטן";
+      instruction.textContent="עוד הוספה קטנה של אוויר מהאף.";
+      icon.textContent="➕";
+    }
+    if(p==="exhale"){
+      phaseLabel.textContent="נשיפה איטית דרך הפה";
+      instruction.textContent="שחרר/י איטי, כאילו דרך קש.";
+      icon.textContent="🥤";
+    }
+  }
+
+  function nextPhase(){
+    idx=(idx+1)%phases.length;
+    remaining=pattern[phases[idx]];
+    updateUI();
+  }
+
+  function tick(){
+    if(remaining<=0){
+      nextPhase();
+    }
+    countEl.textContent=remaining;
+    remaining--;
+  }
+
+  function start(){
+    if(running && paused){
+      paused=false;
+      pauseBtn.textContent="השהה";
+      timer=setInterval(tick,1000);
+      return;
+    }
+
+    if(running) return;
+    running=true;
+    paused=false;
+
+    idx=0;
+    remaining=pattern.inhale;
+    updateUI();
+    countEl.textContent=remaining;
+    remaining--;
+
+    pauseBtn.disabled=false;
+    pauseBtn.textContent="השהה";
+
+    timer=setInterval(tick,1000);
+  }
+
+  function pause(){
+    if(!running) return;
+    if(paused){
+      start();
+      return;
+    }
+    paused=true;
+    pauseBtn.textContent="המשך";
+    clearInterval(timer);
+  }
+
+  function reset(){
+    clearInterval(timer);
+    running=false;
+    paused=false;
+
+    idx=0;
+    remaining=pattern.inhale;
+
+    phaseLabel.textContent="שלב";
+    instruction.textContent='לחץ על "התחל" כשתחוש הצפה או לחץ.';
+    icon.textContent="🌸";
+    countEl.textContent="—";
+  }
+
+  async function fullscreen(){
+    if(!document.fullscreenElement){
+      await document.documentElement.requestFullscreen();
+      fsBtn.textContent="סגור";
+    } else {
+      await document.exitFullscreen();
+      fsBtn.textContent="פתח";
+    }
+  }
+
+  startBtn.onclick=start;
+  pauseBtn.onclick=pause;
+  resetBtn.onclick=reset;
+  fsBtn.onclick=fullscreen;
+
+})();
+</script>
+
+</body>
+</html>
